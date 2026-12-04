@@ -2,6 +2,10 @@
 
 Unofficial GitLab desktop wrapper for Linux.
 
+## Icon Assets
+
+The app icon uses GitLab's official logomark SVG from the [GitLab press kit](https://about.gitlab.com/images/press/gitlab-logo-500-rgb.svg). The original SVG is stored in `resources/gitlab-logomark.svg`; transparent PNG sizes are generated from it.
+
 ## Ubuntu Installation
 
 ```bash
