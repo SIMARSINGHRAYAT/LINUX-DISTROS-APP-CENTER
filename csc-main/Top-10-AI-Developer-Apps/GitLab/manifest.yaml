@@ -21,7 +21,7 @@ modules:
       - chmod 755 /app/bin/gitlab-desktop
       - install -Dm644 flatpak/io.github.example.GitLabDesktop.desktop /app/share/applications/io.github.example.GitLabDesktop.desktop
       - install -Dm644 flatpak/io.github.example.GitLabDesktop.metainfo.xml /app/share/metainfo/io.github.example.GitLabDesktop.metainfo.xml
-      - install -Dm644 resources/gitlab-desktop.png /app/share/icons/hicolor/scalable/apps/io.github.example.GitLabDesktop.png
+      - install -Dm644 icon/512x512/io.github.example.GitLabDesktop.png /app/share/icons/hicolor/scalable/apps/io.github.example.GitLabDesktop.png
       - install -Dm644 icon/16x16/io.github.example.GitLabDesktop.png /app/share/icons/hicolor/16x16/apps/io.github.example.GitLabDesktop.png
       - install -Dm644 icon/32x32/io.github.example.GitLabDesktop.png /app/share/icons/hicolor/32x32/apps/io.github.example.GitLabDesktop.png
       - install -Dm644 icon/48x48/io.github.example.GitLabDesktop.png /app/share/icons/hicolor/48x48/apps/io.github.example.GitLabDesktop.png

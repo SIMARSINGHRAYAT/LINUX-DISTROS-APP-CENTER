@@ -22,7 +22,7 @@ modules:
       - install -Dm755 bin/github-web /app/bin/github-web
       - install -Dm644 flatpak/io.github.simarsinghrayat.GitHubWeb.desktop /app/share/applications/io.github.simarsinghrayat.GitHubWeb.desktop
       - install -Dm644 flatpak/io.github.simarsinghrayat.GitHubWeb.metainfo.xml /app/share/metainfo/io.github.simarsinghrayat.GitHubWeb.metainfo.xml
-      - install -Dm644 resources/github-web.png /app/share/icons/hicolor/scalable/apps/io.github.simarsinghrayat.GitHubWeb.png
+      - install -Dm644 icon/512x512/io.github.simarsinghrayat.GitHubWeb.png /app/share/icons/hicolor/scalable/apps/io.github.simarsinghrayat.GitHubWeb.png
       - install -Dm644 icon/16x16/io.github.simarsinghrayat.GitHubWeb.png /app/share/icons/hicolor/16x16/apps/io.github.simarsinghrayat.GitHubWeb.png
       - install -Dm644 icon/32x32/io.github.simarsinghrayat.GitHubWeb.png /app/share/icons/hicolor/32x32/apps/io.github.simarsinghrayat.GitHubWeb.png
       - install -Dm644 icon/48x48/io.github.simarsinghrayat.GitHubWeb.png /app/share/icons/hicolor/48x48/apps/io.github.simarsinghrayat.GitHubWeb.png
