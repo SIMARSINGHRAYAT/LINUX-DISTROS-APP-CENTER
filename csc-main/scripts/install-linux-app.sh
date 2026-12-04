@@ -27,7 +27,7 @@ if ! command -v apt-get >/dev/null 2>&1; then
 fi
 
 needs_prerequisites=0
-for tool in flatpak flatpak-builder git curl unzip xvfb-run xauth Xvfb xxd pgrep update-desktop-database; do
+for tool in flatpak flatpak-builder git curl unzip update-desktop-database; do
   if ! command -v "$tool" >/dev/null 2>&1; then
     needs_prerequisites=1
     break
@@ -45,7 +45,7 @@ if [ "$needs_prerequisites" -eq 1 ]; then
   fi
   printf '%s\n' "Installing prerequisites for $DISPLAY_NAME..."
   $SUDO apt-get update
-  $SUDO apt-get install -y flatpak flatpak-builder git curl ca-certificates unzip xvfb xauth xxd procps desktop-file-utils
+  $SUDO apt-get install -y flatpak flatpak-builder git curl ca-certificates unzip desktop-file-utils
 fi
 
 if [ -d "$REPOSITORY_DIR/.git" ]; then
@@ -78,8 +78,7 @@ flatpak install --user -y flathub org.freedesktop.Sdk//25.08 org.freedesktop.Pla
 cd "$INSTALL_DIR"
 flatpak-builder --user --install --force-clean --disable-rofiles-fuse build manifest.yaml
 
-# Create a system-level launcher that runs the Electron binary directly
-# and starts a real Xvfb server when no graphical session is available.
+# Route launches through Flatpak so the app uses its packaged runtime.
 LAUNCHER_DIR="$HOME/.local/bin"
 mkdir -p "$LAUNCHER_DIR"
 LAUNCHER_SCRIPT="$LAUNCHER_DIR/$EXECUTABLE_NAME"
@@ -87,34 +86,7 @@ LAUNCHER_SCRIPT="$LAUNCHER_DIR/$EXECUTABLE_NAME"
 cat > "$LAUNCHER_SCRIPT" << EOF
 #!/bin/sh
 set -eu
-
-APP_DIR="${INSTALL_DIR}"
-ELECTRON_BIN="\$APP_DIR/build/files/lib/$BUNDLE_DIRECTORY/electron/electron"
-
-if [ ! -x "\$ELECTRON_BIN" ]; then
-  echo "Electron app bundle not found at \$ELECTRON_BIN" >&2
-  exit 1
-fi
-
-if [ -z "\${DISPLAY:-}" ]; then
-  DISPLAY_NUM=99
-  while [ -f "/tmp/.X\${DISPLAY_NUM}-lock" ]; do
-    DISPLAY_NUM=\$((DISPLAY_NUM + 1))
-  done
-
-  export DISPLAY=":\${DISPLAY_NUM}"
-  export XAUTHORITY="\$(mktemp /tmp/github-xauth.XXXXXX)"
-  xauth add "\$DISPLAY" . "\$(xxd -l 16 -p /dev/urandom)" >/dev/null 2>&1 || true
-
-  # Start a real virtual X server if one is not already running.
-  if ! pgrep -x Xvfb >/dev/null 2>&1; then
-    Xvfb "\$DISPLAY" -screen 0 1280x720x24 >/tmp/${EXECUTABLE_NAME}-xvfb.log 2>&1 &
-  fi
-
-  sleep 1
-fi
-
-exec "\$ELECTRON_BIN" --no-sandbox --disable-gpu --disable-software-rasterizer --ozone-platform=x11 "\$APP_DIR" "\$@"
+exec flatpak run --user "$APP_ID" "\$@"
 EOF
 
 chmod 755 "$LAUNCHER_SCRIPT"
@@ -157,5 +129,4 @@ fi
 
 printf '%s\n' "✓ ${DISPLAY_NAME} launcher installed to $LAUNCHER_SCRIPT"
 printf '%s\n' "✓ Desktop entry installed to $DESKTOP_FILE"
-
-exec "$LAUNCHER_SCRIPT"
+printf '%s\n' "Launch with: flatpak run --user $APP_ID"
