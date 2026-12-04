@@ -6,7 +6,7 @@ This project packages GitHub.com as a standalone Electron application. It is ind
 
 ## Icon Assets
 
-The app icon uses GitHub's official Invertocat clear-space SVG from the [GitHub Logos package](https://brand.github.com/GitHub_Logos.zip). The original SVG is stored in `resources/github-invertocat.svg`; transparent PNG sizes are generated from it.
+The app icon uses GitHub's official `GitHub_Invertocat_White_Clearspace.png` from the [GitHub Logos package](https://brand.github.com/GitHub_Logos.zip). The original PNG is stored in `resources/github-invertocat-white-clearspace.png`; transparent PNG sizes are generated from it.
 
 ## Ubuntu Installation
 
