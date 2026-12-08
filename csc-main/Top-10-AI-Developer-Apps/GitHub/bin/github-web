@@ -1,4 +1,11 @@
 #!/bin/sh
+if [ -n "${WAYLAND_DISPLAY:-}" ]; then
+	exec /app/lib/github-web/electron/electron --no-sandbox --ozone-platform=wayland /app/lib/github-web "$@"
+elif [ -n "${DISPLAY:-}" ]; then
+	export GDK_BACKEND=x11
+	exec /app/lib/github-web/electron/electron --no-sandbox --ozone-platform=x11 /app/lib/github-web "$@"
+fi
+
 exec /app/lib/github-web/electron/electron --no-sandbox --ozone-platform-hint=auto /app/lib/github-web "$@"
 
 
