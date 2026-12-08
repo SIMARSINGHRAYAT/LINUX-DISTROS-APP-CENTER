@@ -19,14 +19,21 @@ for browser in google-chrome google-chrome-stable chromium chromium-browser; do
 done
 
 if ! command -v "$browser" >/dev/null 2>&1; then
-  if [ "${LINUX_DESKTOP_DISTRO:-}" = debian ] && command -v apt-get >/dev/null 2>&1; then
+  if command -v apt-get >/dev/null 2>&1; then
+    case "${LINUX_DESKTOP_DISTRO:-}" in
+      debian) browser=chromium; browser_package=chromium ;;
+      ubuntu) browser=chromium-browser; browser_package=chromium-browser ;;
+      *)
+        printf '%s\n' 'Set LINUX_DESKTOP_DISTRO to debian or ubuntu to install Chromium automatically.' >&2
+        exit 1
+        ;;
+    esac
     if [ "$(id -u)" -eq 0 ]; then SUDO=; elif command -v sudo >/dev/null 2>&1; then SUDO=sudo; else
-      printf '%s\n' 'sudo is required to install Chromium on Debian.' >&2
+      printf '%s\n' 'sudo is required to install Chromium.' >&2
       exit 1
     fi
     $SUDO apt-get update
-    $SUDO apt-get install -y chromium
-    browser=chromium
+    $SUDO apt-get install -y "$browser_package"
   else
     printf '%s\n' 'Install Google Chrome or Chromium before installing this app.' >&2
     exit 127
