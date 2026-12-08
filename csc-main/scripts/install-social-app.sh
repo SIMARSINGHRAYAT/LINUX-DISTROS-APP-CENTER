@@ -43,32 +43,37 @@ fi
 PROFILE_DIR=${SOCIAL_APP_PROFILE_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/linux-desktop-apps/$PROFILE_NAME}
 APPLICATION_DIR=${XDG_DATA_HOME:-$HOME/.local/share}/applications
 DESKTOP_FILE=$APPLICATION_DIR/$APP_ID.desktop
-ICON_DIR=${XDG_DATA_HOME:-$HOME/.local/share}/icons/linux-desktop-apps
+ICON_THEME_DIR=${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor
+ICON_DIR=$ICON_THEME_DIR/512x512/apps
 ICON_PATH=$ICON_DIR/$APP_ID.png
 mkdir -p "$PROFILE_DIR" "$APPLICATION_DIR"
 mkdir -p "$ICON_DIR"
 if [ -f "$(dirname "$0")/../../social-app logo/$LOGO_FILE" ]; then
   cp "$(dirname "$0")/../../social-app logo/$LOGO_FILE" "$ICON_PATH"
 else
-  curl -fsSL "https://github.com/SIMARSINGHRAYAT/LINUX-DESKTOP-APPS/raw/refs/heads/main/social-app%20logo/$LOGO_FILE" -o "$ICON_PATH"
+  curl -fsSL "https://github.com/SIMARSINGHRAYAT/LINUX-DISTROS-APP-CENTER/raw/refs/heads/main/social-app%20logo/$LOGO_FILE" -o "$ICON_PATH"
 fi
+rm -f "${XDG_DATA_HOME:-$HOME/.local/share}/icons/linux-desktop-apps/$APP_ID.png"
 
 cat > "$DESKTOP_FILE" <<EOF
 [Desktop Entry]
 Name=$DISPLAY_NAME
 Comment=$DISPLAY_NAME web app
 Exec=$browser --app=$APP_URL --user-data-dir=$PROFILE_DIR --no-first-run --no-default-browser-check --disable-gpu --class=$APP_ID
-Icon=$ICON_PATH
+Icon=$APP_ID
 Terminal=false
 Type=Application
 StartupNotify=true
 StartupWMClass=$APP_ID
-Categories=Network;Social;
+Categories=Network;InstantMessaging;
 EOF
 
 chmod 644 "$DESKTOP_FILE"
 if command -v update-desktop-database >/dev/null 2>&1; then
   update-desktop-database "$APPLICATION_DIR" 2>/dev/null || true
+fi
+if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+  gtk-update-icon-cache --force --ignore-theme-index "$ICON_THEME_DIR" >/dev/null 2>&1 || true
 fi
 
 printf '%s\n' "$DISPLAY_NAME installed. Sign in or create an account in the app window."
